@@ -1,0 +1,91 @@
+[
+    {
+    "day": "Chủ Nhật",
+    "meals": [
+      {
+        "time": "12:00",
+        "name": "Bữa Trưa",
+        "details": [
+          "1 bát cơm gạo lứt",
+          "Thịt nạc vai kho tiêu (chọn phần ít mỡ)",
+          "Su su luộc chấm muối vừng"
+        ]
+      },
+      {
+        "time": "16:00",
+        "name": "Bữa Phụ",
+        "details": [
+          "Một vài múi bưởi"
+        ]
+      },
+      {
+        "time": "19:00",
+        "name": "Bữa Tối",
+        "details": [
+          "Canh sườn non hầm rau củ (cà rốt, khoai tây)",
+          "Ăn canh và sườn, hạn chế ăn củ nhiều tinh bột"
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Thứ Tư",
+    "meals": [
+      {
+        "time": "12:30",
+        "name": "Bữa Trưa",
+        "details": [
+          "Bún gạo lứt thịt heo luộc",
+          "Nhiều rau thơm, xà lách",
+          "Nước mắm chua ngọt (pha ít đường)"
+        ]
+      },
+      {
+        "time": "16:00",
+        "name": "Bữa Phụ",
+        "details": [
+          "Một quả ổi hoặc táo"
+        ]
+      },
+      {
+        "time": "19:00",
+        "name": "Bữa Tối",
+        "details": [
+          "Ức gà xào nấm (dùng ít dầu)",
+          "Canh rau đay nấu tôm",
+          "Không ăn thêm tinh bột"
+        ]
+      }
+    ]
+  },
+  {
+    "day": "Thứ Năm",
+    "meals": [
+      {
+        "time": "12:00",
+        "name": "Bữa Trưa",
+        "details": [
+          "1 bát cơm gạo lứt",
+          "2 quả trứng chiên cùng hành lá",
+          "Salad dưa chuột và cà chua"
+        ]
+      },
+      {
+        "time": "16:00",
+        "name": "Bữa Phụ",
+        "details": [
+          "1 hộp sữa chua không đường"
+        ]
+      },
+      {
+        "time": "19:30",
+        "name": "Bữa Tối",
+        "details": [
+          "Thịt nạc băm rang sả ớt",
+          "Canh cải bó xôi nấu thịt băm",
+          "Không ăn thêm tinh bột"
+        ]
+      }
+    ]
+  }
+]
