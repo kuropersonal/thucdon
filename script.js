@@ -1,133 +1,96 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const container = document.getElementById('schedule-container');
+ const scheduleContainer = document.getElementById('schedule-container');
+ const weightChartCanvas = document.getElementById('weightChart');
+ const weightGoalSpan = document.getElementById('weight-goal');
 
-    // Hàm chính để tải dữ liệu và hiển thị
-    const fetchAndRenderSchedule = async () => {
-        try {
-            const response = await fetch('schedule.json');
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const scheduleData = await response.json();
-            
-            // Xóa nội dung cũ trước khi render
-            container.innerHTML = ''; 
+ // ---- PHẦN LỊCH TRÌNH ĂN UỐNG ----
+ const fetchAndRenderSchedule = async () => {
+ try {
+ const response = await fetch('schedule.json');
+ if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+ const scheduleData = await response.json();
 
-            scheduleData.forEach(dayData => {
-                // Tạo cột cho mỗi ngày
-                const dayColumn = document.createElement('div');
-                dayColumn.className = 'day-column';
-                
-                const dayTitle = document.createElement('h2');
-                dayTitle.textContent = dayData.day;
-                dayColumn.appendChild(dayTitle);
+ scheduleContainer.innerHTML = '';
 
-                // Tạo các thẻ bữa ăn
-                dayData.meals.forEach(meal => {
-                    const mealCard = document.createElement('div');
-                    mealCard.className = 'meal-card';
+ scheduleData.forEach(dayData => {
+ const dayColumn = document.createElement('div');
+ dayColumn.className = 'day-column';
 
-                    // Header của thẻ: Tên bữa, thời gian
-                    const mealHeader = document.createElement('div');
-                    mealHeader.className = 'meal-header';
-                    mealHeader.innerHTML = `
-                        <h3>${meal.name}</h3>
-                        <span class="meal-time">${meal.time}</span>
-                    `;
-                    
-                    // Chi tiết món ăn
-                    const mealDetails = document.createElement('ul');
-                    mealDetails.className = 'meal-details';
-                    meal.details.forEach(item => {
-                        const li = document.createElement('li');
-                        li.textContent = `- ${item}`;
-                        mealDetails.appendChild(li);
-                    });
-                    
-                    // Gắn các phần tử vào thẻ bữa ăn
-                    mealCard.appendChild(mealHeader);
-                    mealCard.appendChild(mealDetails);
-                    
-                    // Gắn thẻ bữa ăn vào cột ngày
-                    dayColumn.appendChild(mealCard);
-                });
-                
-                // Gắn cột ngày vào container chính
-                container.appendChild(dayColumn);
-            });
+ const dayTitle = document.createElement('h2');
+ dayTitle.textContent = dayData.day;
+ dayColumn.appendChild(dayTitle);
 
-        } catch (error) {
-            container.innerHTML = `<p style="color: red;">Lỗi khi tải lịch trình: ${error.message}</p>`;
-            console.error('Could not fetch schedule:', error);
-        }
-    };
+ dayData.meals.forEach(meal => {
+ const mealCard = document.createElement('div');
+ mealCard.className = 'meal-card';
 
-    // Chạy hàm chính khi trang được tải
-    fetchAndRenderSchedule();
-});document.addEventListener('DOMContentLoaded', () => {
-    const container = document.getElementById('schedule-container');
+ mealCard.innerHTML = `
+ <div class="meal-header">
+ <h3>${meal.name}</h3>
+ <span class="meal-time">${meal.time}</span>
+ </div>
+ <ul class="meal-details">
+ ${meal.details.map(item => `<li>- ${item}</li>`).join('')}
+ </ul>
+ `;
 
-    // Hàm chính để tải dữ liệu và hiển thị
-    const fetchAndRenderSchedule = async () => {
-        try {
-            const response = await fetch('schedule.json');
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const scheduleData = await response.json();
-            
-            // Xóa nội dung cũ trước khi render
-            container.innerHTML = ''; 
+ dayColumn.appendChild(mealCard);
+ });
 
-            scheduleData.forEach(dayData => {
-                // Tạo cột cho mỗi ngày
-                const dayColumn = document.createElement('div');
-                dayColumn.className = 'day-column';
-                
-                const dayTitle = document.createElement('h2');
-                dayTitle.textContent = dayData.day;
-                dayColumn.appendChild(dayTitle);
+ scheduleContainer.appendChild(dayColumn);
+ });
 
-                // Tạo các thẻ bữa ăn
-                dayData.meals.forEach(meal => {
-                    const mealCard = document.createElement('div');
-                    mealCard.className = 'meal-card';
+ } catch (error) {
+ scheduleContainer.innerHTML = `<p style="color: red;">Lỗi khi tải lịch trình: ${error.message}</p>`;
+ console.error('Could not fetch schedule:', error);
+ }
+ };
 
-                    // Header của thẻ: Tên bữa, thời gian
-                    const mealHeader = document.createElement('div');
-                    mealHeader.className = 'meal-header';
-                    mealHeader.innerHTML = `
-                        <h3>${meal.name}</h3>
-                        <span class="meal-time">${meal.time}</span>
-                    `;
-                    
-                    // Chi tiết món ăn
-                    const mealDetails = document.createElement('ul');
-                    mealDetails.className = 'meal-details';
-                    meal.details.forEach(item => {
-                        const li = document.createElement('li');
-                        li.textContent = `- ${item}`;
-                        mealDetails.appendChild(li);
-                    });
-                    
-                    // Gắn các phần tử vào thẻ bữa ăn
-                    mealCard.appendChild(mealHeader);
-                    mealCard.appendChild(mealDetails);
-                    
-                    // Gắn thẻ bữa ăn vào cột ngày
-                    dayColumn.appendChild(mealCard);
-                });
-                
-                // Gắn cột ngày vào container chính
-                container.appendChild(dayColumn);
-            });
+ // ---- PHẦN THEO DÕI CÂN NẶNG VÀ BIỂU ĐỒ ----
+ const fetchAndRenderWeightData = async () => {
+ try {
+ const response = await fetch('weight_data.json');
+ if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+ const weightData = await response.json();
 
-        } catch (error) {
-            container.innerHTML = `<p style="color: red;">Lỗi khi tải lịch trình: ${error.message}</p>`;
-            console.error('Could not fetch schedule:', error);
-        }
-    };
+ // Sắp xếp dữ liệu theo ngày
+ weightData.sort((a, b) => new Date(a.date) - new Date(b.date));
 
-    // Chạy hàm chính khi trang được tải
-    fetchAndRenderSchedule();
+ const dates = weightData.map(item => new Date(item.date).toLocaleDateString('vi-VN'));
+ const weights = weightData.map(item => item.weight);
+
+
+ weightGoalSpan.textContent = '88';
+
+ // Vẽ biểu đồ
+ new Chart(weightChartCanvas, {
+ type: 'line',
+ data: {
+ labels: dates,
+ datasets: [{
+ label: 'Cân Nặng (kg)',
+ data: weights,
+ borderColor: 'rgba(54, 162, 235, 1)',
+ borderWidth: 2,
+ fill: false
+ }]
+ },
+ options: {
+ scales: {
+ y: {
+ beginAtZero: false
+ }
+ }
+ }
+ });
+
+ } catch (error) {
+ document.getElementById('weight-tracking').innerHTML = `<p style="color: red;">Lỗi khi tải dữ liệu cân nặng hoặc vẽ biểu đồ: ${error.message}</p>`;
+ console.error('Could not fetch weight data:', error);
+ }
+ };
+
+ // ---- GỌI CÁC HÀM KHỞI TẠO ----
+ fetchAndRenderSchedule();
+ fetchAndRenderWeightData();
 });

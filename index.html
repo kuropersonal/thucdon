@@ -1,23 +1,35 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lịch Trình Giảm Cân</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-</head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Lịch Trình Giảm Cân</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> </head>
 <body>
-    <header>
-        <h1>🗓️ Thực đơn ăn uống, lịch trình của Minh</h1>
-        <p>Nhịn ăn gián đoạn 16:8 (Ăn từ 12:00 - 20:00)</p>
-    </header>
-    <main id="schedule-container">
-        </main>
-    <footer>
-    </footer>
-    <script src="script.js"></script>
+ <header>
+ <h1>🗓️ Lịch Trình Giảm Cân Của Tôi</h1>
+ <p>Nhịn ăn gián đoạn 16:8 (Ăn từ 12:00 - 20:00)</p>
+ </header>
+
+ <main id="schedule-container">
+ </main>
+
+ <section id="weight-tracking">
+ <h2>📈 Theo Dõi Cân Nặng</h2>
+ <div class="weight-goal">
+ <p><strong>Mục tiêu cân nặng (Đến 24/6):</strong> <span id="weight-goal"></span> kg</p>
+ </div>
+ <div class="chart-container">
+ <canvas id="weightChart"></canvas>
+ </div>
+ </section>
+
+
+
+ <script src="script.js"></script>
 </body>
 </html>

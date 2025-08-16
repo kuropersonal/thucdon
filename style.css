@@ -89,3 +89,131 @@ footer {
     color: #777;
     font-size: 0.9em;
 }
+/* ... (giữ nguyên các style cũ) ... */
+
+/* Thêm style mới cho phần Record */
+#record-section {
+    margin-top: 40px;
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+#record-section h2 {
+    margin-top: 0;
+    color: var(--header-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.record-input {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.record-input p {
+    margin: 0;
+}
+
+.record-input input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 200px;
+}
+
+.record-input button {
+    padding: 9px 15px;
+    border: none;
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.record-input button:hover {
+    background-color: #2980b9;
+}
+
+.record-summary {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.record-summary p {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+.record-summary span {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item .date {
+    color: #555;
+}
+
+.history-item .weight {
+    font-weight: 500;
+}
+/* ... (các style cũ) ... */
+
+#weight-tracking {
+ margin-top: 40px;
+ background-color: var(--card-bg);
+ padding: 20px;
+ border-radius: 8px;
+ box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+#weight-tracking h2 {
+ margin-top: 0;
+ color: var(--header-color);
+ border-bottom: 2px solid var(--border-color);
+ padding-bottom: 10px;
+}
+
+.weight-goal {
+ margin-bottom: 20px;
+ font-size: 1.1em;
+}
+
+.weight-goal span {
+ font-weight: bold;
+ color: var(--accent-color);
+}
+
+.chart-container {
+ width: 100%;
+ max-width: 800px;
+ margin: 0 auto;
+}
+
+.note {
+ font-size: 0.9em;
+ color: #777;
+ margin-top: 20px;
+ text-align: center;
+}
